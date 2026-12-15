@@ -11,6 +11,8 @@ Make the product action legible on mute. Give the audience one thing to follow a
 
 This folder is a portable brief for any model. Read [the motion lesson](references/teach-motion.md) when learning the style, teaching another model or starting a new animation. Follow it even if no rendering tools are available. Then work through [the four-second exercise](examples/handoff/LESSON.md): an editable Three.js handoff with its render and soundtrack. Study the [reference film](https://trypragma.xyz/#team-film) and the frame sheets in `docs/media`. Transfer the principles to the user's own product. Never reuse Pragma's characters, brand, soundtrack or claims for another product.
 
+Before rendering a full film, check it against [Five things models miss](references/teach-motion.md#five-things-models-miss): take the product off the glass, keep the handoff in the hands, shape the light and save one colour, let the world pass under the journey, and end on the brand.
+
 ## Choose the job
 
 - **Continue a render.** Identify the last approved picture, audio, timeline, project and pending changes. Inspect running jobs and actual outputs. Preserve approved files. Resume missing sections where the source and render settings match. Keep timing, voice, credits and mixes unless the brief changes them.

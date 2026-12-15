@@ -147,6 +147,22 @@ of sync, robotic voice, distracting effects, weak story and unconvincing
 transitions. Run scripts/check_film.py. Judge with and without sound. Be
 honest about what you rendered, watched, heard and verified.
 
+## 12b. The five things models miss
+
+A fresh model that studied only this skill still lost points on five things.
+Check your film against them before the full render (details in
+references/teach-motion.md):
+
+- Take the product's key moment off the glass as a lit 3D object; never end
+  on a flat screen illustration.
+- Keep grip on every frame of a handoff, and show the frame where the object
+  meets its target before the target reacts.
+- Shape the light (key, fill, rim), reserve one accent colour for the
+  product, and change the world at the story's turn.
+- Let the world pass under a travelling character, and use at least two
+  kinds of camera move.
+- End on a 3D brand lockup with one line of type.
+
 ## 13. Your responsibility
 
 Think like a director, cinematographer, 3D artist, motion designer,

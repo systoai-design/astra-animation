@@ -63,6 +63,30 @@ In Three.js, the [motion module](../scripts/motion.mjs) and [worked scene](../ex
 
 **Transfer test.** Change the destination height and move the impact to a different beat. Compute a new apex and release. Animate a different object with appropriate weight. Do not reuse the original logo, character or product claims for an unrelated brand. Verify that showing the result still works on mute.
 
+## Five things models miss
+
+A fresh model given only this skill made a good 8-second film: a believable toy world, a readable character, a frame-accurate plan, screen states that change on cue. An independent judge still scored it 6 out of 10 against V21, for five reasons. Check every film against them before you render the full sequence.
+
+### 1 · Take the product off the glass
+
+A screen texture is not a hero. In V21 the interface becomes chunky physical objects: keycaps, badge cards that lift out of their sockets, a share card with thickness, a raised publish button, a 3D chart. The key product moment must leave the screen as a lit object with real depth, bevels and a contact shadow, then return to the interface where it lands. Never end the story on a flat screen illustration. If the screen shows the result, give it a physical companion: a card that rises out of it, a stamp that presses, a part that clicks into place.
+
+### 2 · Keep the handoff in the hands
+
+When an object passes between characters, places or devices, grip is continuous. On every frame of the carry the object touches the hand or paw that holds it, with matching contact shadows and no gap. At the transfer, show the frame where the object meets the target, then the target's reaction: the slot glows, the card compresses, the row appears because the object arrived. An object that drifts off the paws, overlaps a face or vanishes between two frames breaks the promise of the film. Step through the transfer frame by frame before rendering anything else.
+
+### 3 · Shape the light and save one colour
+
+Even, high-key light makes a scene look like a product catalogue. Set a key light, a softer fill and a rim that separates the hero from the background, and keep the key-to-fill ratio visible on the face. Give the background less contrast than the subject. Reserve one accent hue for the product action and keep it out of the set dressing; if the walls, plants and a phone case all share the same green, nothing reads as important. At the story's turn, change the world: V21 moves from a warm daytime office to a purple night sky when the companion flies. A change of light tells the audience something new is happening.
+
+### 4 · Let the world pass under the journey
+
+A camera locked to a travelling character makes the leap read as hovering, because the background barely moves. During a carry, let the world slide beneath and behind the subject: foreground objects pass close to the lens, the destination grows, the horizon tilts with the bank. Use at least two camera grammars in a film, for example a push-in that reveals, then a side-tracking flight, then a settling crane. A motion ribbon, ring or trail can draw the path when the distance would otherwise be invisible. The arc should read in a single still frame from the middle of the flight.
+
+### 5 · End on the brand
+
+Even an eight-second film needs a brand moment. Finish on a 3D lockup: the logo or wordmark as an object with depth and light, one line of type, and a short hold. Type in V21 is physical too: headline words sit in the scene, catch the light and move with the camera. A film that ends on the last product state, with no name, is a demo, not a launch.
+
 ## Study the V21 choices
 
 The [reference film](https://trypragma.xyz/#team-film) runs on a 60 fps timeline, and the [soundtrack download](https://github.com/systoai-design/astra-animation/releases/tag/soundtrack-v21) has both mixes. The frame sheets use the presentation clock. The original Three.js stage offsets its pose time by five seconds and smoothly retimes selected accents. Do not add another five seconds to the editor's marks.
