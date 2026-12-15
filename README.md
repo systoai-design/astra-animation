@@ -8,6 +8,8 @@ We made our 97.5-second brand film, *Everyone Gets a Team*, with it. Astra 6.3 d
   <a href="https://trypragma.xyz/#team-film"><b>▶ Watch the full film</b></a>
   &nbsp;·&nbsp;
   <a href="https://trypragma.xyz/download"><b>Download Pragma free</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/systoai-design/astra-animation/releases/tag/soundtrack-v21"><b>Get the soundtrack and stems</b></a>
 </p>
 
 ![Fenn the fox carries a shared folder across a night city, from Maya to Leo](docs/media/share-flight.webp)
@@ -235,6 +237,8 @@ Short version:
 - **Sound effects:** CC0 recordings by 1j01, unicaegames, OwlishMedia and Kenney.
 - **Checked with:** `check_film.py` on every master, plus frame-by-frame review of each join.
 
+**The soundtrack is downloadable:** the song, both film mixes and every stem (band, lead vocal, sung hooks, narration, effects) as 24-bit FLAC, with the lyrics, the style prompt the song was generated from, and a cue sheet of every sung line on the film clock. [Download it from the release](https://github.com/systoai-design/astra-animation/releases/tag/soundtrack-v21) (114 MB). Free to listen to and study; ask before reusing it in your own work.
+
 ## Better inside Pragma
 
 This skill works on its own. Inside [Pragma](https://trypragma.xyz) it sits on a shelf with **86 more film and video Talents** that it can hand work to:
@@ -262,6 +266,6 @@ Yes. MIT licence.
 
 ## Credits and licence
 
-Skill, scripts, demo and tests: MIT, see [LICENSE](LICENSE). The film media in `docs/media` is © Pragma and is here to show the skill's output; please don't reuse it as your own.
+Skill, scripts, demo and tests: MIT, see [LICENSE](LICENSE). The film media in `docs/media` and the soundtrack download are © Pragma and are here to show the skill's output; please don't reuse them as your own.
 
 Made by the team at [Pragma](https://trypragma.xyz). Pip, Fenn, Mallow and Kiko are Pragma's characters.
