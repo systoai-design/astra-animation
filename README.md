@@ -72,7 +72,7 @@ git clone https://github.com/systoai-design/astra-animation ~/.agents/skills/ast
 git clone https://github.com/systoai-design/astra-animation .agents/skills/astra-animation
 ```
 
-**Antigravity** (all projects, or one workspace). Restart the agent panel and it shows under Customizations.
+**Antigravity** (all projects, or one workspace). It then shows under Customizations in the agent panel.
 
 ```bash
 git clone https://github.com/systoai-design/astra-animation ~/.gemini/config/skills/astra-animation
