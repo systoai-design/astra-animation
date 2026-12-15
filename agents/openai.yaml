@@ -1,0 +1,4 @@
+interface:
+  display_name: "Astra Animation"
+  short_description: "Create and verify beat-synced 3D product films"
+  default_prompt: "Use $astra-animation to create a cinematic 3D product launch film with continuous camera motion, expressive mascots and beat-synced sound."
