@@ -14,7 +14,7 @@ We made our 97.5-second brand film, *Everyone Gets a Team*, with it. Astra 6.3 d
 
 *7 seconds from the middle of the film: Maya shares Fenn, Fenn flies the work across the city to Leo, and lands on the beat. [Watch the opening](docs/media/opening.webp) and [the ending](docs/media/ending.webp).*
 
-It works in Claude Code, Codex and any agent that reads `SKILL.md` skills. Inside Pragma it is built in, next to 86 more film and video Talents ([see below](#better-inside-pragma)).
+It works in Claude Code, Codex, Antigravity and any agent that reads `SKILL.md` skills. Inside Pragma it is built in, next to 86 more film and video Talents ([see below](#better-inside-pragma)).
 
 ---
 
@@ -71,6 +71,16 @@ git clone https://github.com/systoai-design/astra-animation ~/.agents/skills/ast
 # or, inside a repository:
 git clone https://github.com/systoai-design/astra-animation .agents/skills/astra-animation
 ```
+
+**Antigravity** (all projects, or one workspace). Restart the agent panel and it shows under Customizations.
+
+```bash
+git clone https://github.com/systoai-design/astra-animation ~/.gemini/config/skills/astra-animation
+# or, inside a workspace:
+git clone https://github.com/systoai-design/astra-animation .agents/skills/astra-animation
+```
+
+Older Antigravity versions read `~/.gemini/antigravity/skills/` instead.
 
 **Pragma:** nothing to install. It is a built-in Talent, on the Video and the Film and 3D shelves. [Get Pragma free](https://trypragma.xyz).
 
