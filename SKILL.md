@@ -1,11 +1,15 @@
 ---
 name: astra-animation
-description: Create, revise, render or review cinematic 3D SaaS launch videos and product explainers with continuous camera movement, expressive mascots, music-driven motion, believable materials and detailed sound. Use for Astra-style motion graphics, Pragma launch-film revisions, companion handoffs, and matching narrated and song-only film deliveries.
+description: Teach, create, render or review cinematic 3D product films and SaaS launch videos in the Astra 6.3 style. Use for continuous camera movement, expressive mascots, physical UI handoffs, beat-synced motion, original songs, narration, recorded sound effects, mixing, and checking renders before delivery.
 ---
 
 # Astra Animation
 
 Make the product action legible on mute. Give the audience one thing to follow as the camera moves and one emotional payoff when it lands. When asked for a finished film, deliver playable media and verify it.
+
+## Learn the motion first
+
+This folder is a portable brief for any model. Read [the motion lesson](references/teach-motion.md) when learning the style, teaching another model or starting a new animation. Follow it even if no rendering tools are available. Then work through [the four-second exercise](examples/handoff/LESSON.md): an editable Three.js handoff with its render and soundtrack. Study the [reference film](https://trypragma.xyz/#team-film) and the frame sheets in `docs/media`. Transfer the principles to the user's own product. Never reuse Pragma's characters, brand, soundtrack or claims for another product.
 
 ## Choose the job
 
@@ -22,6 +26,10 @@ For new animation or significant changes, use [Direction and sound](references/d
 3. Give the main capability more screen time and a clearer outcome than supporting features. Show the state before, the action, who receives it and the new capability in use. Keep detail subtle and subordinate to the active face, text or control.
 4. Sample camera, rigs, interface, pointer and effects from one absolute film clock. [Motion helpers](scripts/motion.mjs) supply frame-accurate beats, continuous 3D paths and a controlled arch with optional rebound. Use a shared rig and actual depth, contact, parallax and light response for hero shots.
 5. Keep dialogue, lead vocal, instrumental, room tone and foley on separate stems when available. Time contacts to measured transients. Listen for word collisions, repeated stock hits and changes in voice. For variants, lock the picture and switch only the requested audio and caption tracks.
+
+## Make the sound
+
+Follow [the sound recipe](references/audio.md): how the V21 song was written, generated, separated and fitted to the picture, how the narration was directed, how recorded effects were placed and how it was mixed, with the settings used. Use it to make an original soundtrack for the new film. The tools here are [spoken lines](scripts/speak_film.py) and [mixing to any duration](scripts/mix_film.py). Listen for intelligibility, confirm the transients against the picture, and close the mix around the main product action.
 
 ## Render and verify
 

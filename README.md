@@ -24,10 +24,12 @@ It works in Claude Code, Codex, Antigravity and any agent that reads `SKILL.md` 
 
 - [What it does](#what-it-does)
 - [Install](#install)
+- [Teach your model](#teach-your-model)
 - [Prompts to start with](#prompts-to-start-with)
 - [How the skill thinks](#how-the-skill-thinks)
 - [The motion helpers](#the-motion-helpers-scriptsmotionmjs)
 - [The film checker](#the-film-checker-scriptscheck_filmpy)
+- [The four-second lesson](#the-four-second-lesson)
 - [Flight lab demo](#flight-lab-demo)
 - [How our film was made](#how-our-film-was-made)
 - [Better inside Pragma](#better-inside-pragma)
@@ -88,7 +90,20 @@ Older Antigravity versions read `~/.gemini/antigravity/skills/` instead.
 
 **Other agents:** any tool that loads Agent Skills (a folder with `SKILL.md` and front matter) can use it. Otherwise, paste `SKILL.md` into the system prompt and keep `references/` and `scripts/` next to the project.
 
-**What the scripts need:** Node 18 or newer for `motion.mjs`. Python 3 with FFmpeg and FFprobe for `check_film.py` (NumPy only for `--motion-reference`). The films themselves are usually three.js in a headless Chrome, or Blender; the skill does not tie you to either.
+**What the scripts need:**
+
+- `motion.mjs` and the lesson: Node 18 or newer (the lesson installs three.js 0.180.0).
+- `check_film.py`: Python 3 with FFmpeg and FFprobe (NumPy only for `--motion-reference`).
+- `mix_film.py` and `speak_film.py`: Python 3 with NumPy, SciPy, SoundFile and pyloudnorm; narration also needs kokoro-onnx and the Kokoro v1.0 model files.
+- `render_lesson.py`: Python with Playwright, Chrome and FFmpeg.
+
+The films themselves are usually three.js in a headless Chrome, or Blender; the skill does not tie you to either.
+
+## Teach your model
+
+The skill is written so another model can learn the style without our conversation, our project or a particular AI. [docs/teach-your-model.md](docs/teach-your-model.md) is a brief you paste into Astra, Codex, Claude, Gemini or any capable model alongside this repo. It tells the model what to read, sets the standard (camera, characters, rendering, music, voice, sound, review), walks it through the hero sequence of our film, and makes it prove itself with an original short exercise before it touches your project.
+
+Start every new model with that brief and the four-second lesson below. A model that has done the exercise and checked its own frames gets much closer to the reference than one that only read the rules.
 
 ## Prompts to start with
 
@@ -116,12 +131,19 @@ and make the camera carry through the landing instead of stopping.
 
 ```
 SKILL.md                     what to do first, the three jobs, the five directing rules
+references/teach-motion.md   the motion lesson: blocking, timing from impact, posing, the V21 choices, review
 references/direction.md      choreography, building the move, sampling music, the soundtrack
+references/audio.md          how the V21 song, voice, effects and mix were made, and how to make your own
 references/delivery.md       reproducible masters, reel joins, FFmpeg concat, verification, diagnosing skips
 scripts/motion.mjs           beatFrame, samplePath, flight: deterministic motion on a film clock
 scripts/check_film.py        read-only checks for constant-frame-rate masters
-agents/openai.yaml           display name and starter prompt for Codex
+scripts/speak_film.py        directed narration from a cue sheet (Kokoro)
+scripts/mix_film.py          mixes aligned stems into song, song-film and narrated-film masters
+scripts/render_lesson.py     renders the four-second lesson with sound
+examples/handoff/            the four-second Mote lesson: source, render, soundtrack, frame-by-frame notes
 examples/flight-lab.html     the motion helpers running live in three.js
+docs/teach-your-model.md     the brief to paste into another model
+agents/openai.yaml           display name and starter prompt for Codex
 tests/motion.test.mjs        every number the docs promise, tested
 ```
 
@@ -211,6 +233,21 @@ Real output on our film's narrated cut, checked against the song-only cut (3.3 s
 ```
 
 Exit `0` is a pass, `1` an error, `2` frames to look at by eye. It checks timing and identity, not taste: a flat shot or an intended retime can fool the similarity check, so look at what it flags. Set `FFMPEG` and `FFPROBE` if they are not on your `PATH`.
+
+## The four-second lesson
+
+![Mote carries a letter from the Outbox to the Inbox and lands on the beat](docs/media/mote-lesson.webp)
+
+`examples/handoff` is a complete, editable four-second film made with the skill: Mote carries a letter from a purple Outbox, across the desk, into a teal Inbox, and a check confirms delivery once the feet settle. 1080p, 60 fps, with sound. [Watch it with sound](examples/handoff/Mote.mp4).
+
+It teaches the whole method in one move: the eyes look before the body moves, the body crouches around its planted feet, the release lands on beat 3, the camera backs away so both ends are in frame at the top of the arc, touchdown lands on beat 5 with a recorded latch, a small vertical rebound settles, and the result holds long enough to read. [LESSON.md](examples/handoff/LESSON.md) explains every frame range and why it works, and how to adapt it to your own action.
+
+```bash
+cd examples/handoff
+npm install --ignore-scripts
+npm start            # http://127.0.0.1:4178, Space to play, arrows to step frames
+python -B ../../scripts/render_lesson.py ../../../mote.mp4 --width 1920   # optional: render it with sound
+```
 
 ## Flight lab demo
 
