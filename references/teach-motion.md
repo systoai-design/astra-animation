@@ -27,7 +27,7 @@ For each shot record the start, contact and exit frame, subject, screen position
 
 ## A four-second exercise
 
-[Watch the worked example](../examples/handoff/Mote.mp4) or read the table. The subject is a courier carrying a message between two desk terminals. The spatial idea works for a shared document, payment, design approval or a new object of your own.
+[Watch the worked example](../examples/handoff/Mote.mp4) or read the table. It teaches timing, weight and camera tangents only. Its even light, many bright colours, single camera grammar and missing brand ending are exactly what [the next section](#five-things-models-miss) warns about. The subject is a courier carrying a message between two desk terminals. The spatial idea works for a shared document, payment, design approval or a new object of your own.
 
 | Frame at 60 fps | Direction | Reason and sound |
 | --- | --- | --- |
@@ -65,7 +65,7 @@ In Three.js, the [motion module](../scripts/motion.mjs) and [worked scene](../ex
 
 ## Five things models miss
 
-A fresh model given only this skill made a good 8-second film: a believable toy world, a readable character, a frame-accurate plan, screen states that change on cue. An independent judge still scored it 6 out of 10 against V21, for five reasons. Check every film against them before you render the full sequence.
+A fresh model given only this skill made a good 8-second film: a believable toy world, a readable character, a frame-accurate plan, screen states that change on cue. An independent judge still scored it 6 out of 10 against V21, for five reasons. Check every film against them before you render the full sequence. [Gates](gates.md) turns them into a shot sheet, measurements and a judge's prompt.
 
 ### 1 · Take the product off the glass
 

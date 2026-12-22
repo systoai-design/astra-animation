@@ -2,6 +2,12 @@
 
 Teach one idea. A letter leaves the purple Outbox, carries the viewer across the desk and lands in the teal Inbox. The green check confirms delivery after the feet settle. Both labels stay legible at the apex. [Watch the transfer](Mote.mp4) once with sound, then use the silent preview to study the poses.
 
+## What this lesson leaves out
+
+Copy the timing, the planted crouch, the arc and the camera tangents. Do not copy the look. Mote is evenly lit, spends bright colour on everything, tracks sideways from start to finish and ends without a brand. A film built like this scores about 6 out of 10. Before making your own, read [Five things models miss](../../references/teach-motion.md#five-things-models-miss) and fill in the [shot sheet](../../references/gates.md#gate-1-the-shot-sheet).
+
+A good second exercise: keep Mote's timing and fix those four things. Light it with a key, fill and rim, keep one accent for the delivery, turn the camera from a track into a push at the landing, and add a one-second 3D lockup.
+
 ## Run the lesson
 
 Use a working copy of the skill. Keep [motion.mjs](../../scripts/motion.mjs) in its relative location. From this example directory, with Node.js and npm available, run
@@ -34,6 +40,10 @@ Study `animate(f)` near the end of [shot.mjs](shot.mjs) first. At 60 fps, 120 BP
 | 166–239 | The check appears, a wing waves, the camera eases closer. | Let the viewer read the outcome. End the camera rail beyond the last exported frame to retain movement. |
 
 **The timing calculation matters.** With a rebound enabled, `flight` first touches down at 80 percent. A 60-frame crossing therefore needs a 75-frame motion interval. At `f = 150` the normalized time is `(150 − 90) / 75 = 0.8`. At frame 165 it reaches 1. Keep contact fixed when changing the height or tuning the rebound.
+
+## Measure it
+
+`python -B ../../scripts/render_lesson.py ../../../mote.json --motion` samples every pose without rendering. Then `python -B ../../scripts/motion_check.py ../../../mote.json --shot` should exit 0. Without `--shot` it flags the single camera grammar and the missing brand, correctly.
 
 ## Adapt and inspect
 

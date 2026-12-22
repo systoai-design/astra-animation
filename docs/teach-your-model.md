@@ -23,6 +23,7 @@ Read, in this order:
 
 - SKILL.md
 - references/teach-motion.md
+- references/gates.md
 - references/direction.md
 - references/audio.md
 - references/delivery.md
@@ -144,7 +145,7 @@ duplicated frames, camera breaks, off-model characters, wrong construction,
 floating or intersecting geometry, inconsistent light, weak materials,
 unnatural motion, wrong pointer behavior, unreadable type, clutter, audio out
 of sync, robotic voice, distracting effects, weak story and unconvincing
-transitions. Run scripts/check_film.py. Judge with and without sound. Be
+transitions. Pass every gate in references/gates.md and run scripts/check_film.py. Judge with and without sound. Be
 honest about what you rendered, watched, heard and verified.
 
 ## 12b. The five things models miss

@@ -9,15 +9,25 @@ Make the product action legible on mute. Give the audience one thing to follow a
 
 ## Learn the motion first
 
-This folder is a portable brief for any model. Read [the motion lesson](references/teach-motion.md) when learning the style, teaching another model or starting a new animation. Follow it even if no rendering tools are available. Then work through [the four-second exercise](examples/handoff/LESSON.md): an editable Three.js handoff with its render and soundtrack. Study the [reference film](https://trypragma.xyz/#team-film) and the frame sheets in `docs/media`. Transfer the principles to the user's own product. Never reuse Pragma's characters, brand, soundtrack or claims for another product.
+This folder is a portable brief for any model. Read [the motion lesson](references/teach-motion.md) when learning the style, teaching another model or starting a new animation. Follow it even if no rendering tools are available. Then work through [the four-second exercise](examples/handoff/LESSON.md) for timing, weight and camera tangents. It is a study, not a finished film: do not copy its lighting, colour or ending. Study the [reference film](https://trypragma.xyz/#team-film) and the frame sheets in `docs/media`. Transfer the principles to the user's own product. Never reuse Pragma's characters, brand, soundtrack or claims for another product.
 
-Before rendering a full film, check it against [Five things models miss](references/teach-motion.md#five-things-models-miss): take the product off the glass, keep the handoff in the hands, shape the light and save one colour, let the world pass under the journey, and end on the brand.
+## Pass the gates
+
+A film can pass every file check and still be a 6 out of 10. [Gates](references/gates.md) holds the shot sheet, the still test, the measured motion check, the judge's prompt and the pass bar. They enforce [Five things models miss](references/teach-motion.md#five-things-models-miss):
+
+1. **Take the product off the glass.** The key product moment is a solid, lit object.
+2. **Keep the handoff in the hands.** The carried object is held on every frame until it lands.
+3. **Shape the light and save one colour.** Key, fill and rim, with the accent hue kept for the product action.
+4. **Let the world pass under the journey.** Near set pieces slide by, and the camera uses at least two kinds of move.
+5. **End on the brand.** A 3D lockup with its own hold.
+
+Fill in the shot sheet before building. Run [motion_check.py](scripts/motion_check.py) on the grey blocking, before any lighting or full render. Hand final-quality stills to an independent judge and rework until they score 8.
 
 ## Choose the job
 
 - **Continue a render.** Identify the last approved picture, audio, timeline, project and pending changes. Inspect running jobs and actual outputs. Preserve approved files. Resume missing sections where the source and render settings match. Keep timing, voice, credits and mixes unless the brief changes them.
 - **Review or revise.** Find the exact cut. Watch with sound at speed, inspect suspect frames and listen again without the picture. Link each proposed change to a time, a visible or audible symptom and a way to check the result. Distinguish missing frames, duplicated poses, discontinuous camera velocity and playback overload. If only stills or silent tracks are accessible, say which evidence you used. Apply changes only when requested.
-- **New film.** Establish the audience, product truth, one defining action and why it matters. Match the actual interface, assets, brand, licensing and requested duration. Resolve routine creative choices from the brief. Select or build a score and choose where the refrain, reveal and final hold land. Write a compact beat sheet with time, action, point of view, camera movement, sound and handoff to the next scene.
+- **New film.** Establish the audience, product truth, one defining action and why it matters. Match the actual interface, assets, brand, licensing and requested duration. Use Three.js when the scene is mostly interface and hard surfaces or must rebuild quickly, and Blender when fur, cloth, soft light or acting carry the film. Follow the user's choice if they made one. Resolve routine creative choices from the brief. Select or build a score and choose where the refrain, reveal and final hold land. Write a compact beat sheet with time, action, point of view, camera movement, sound and handoff to the next scene.
 
 ## Direct the film
 
@@ -35,6 +45,6 @@ Follow [the sound recipe](references/audio.md): how the V21 song was written, ge
 
 ## Render and verify
 
-Use [Render and delivery](references/delivery.md) for offline capture, exact reel joins, exporting and troubleshooting. Run [check_film.py](scripts/check_film.py) for constant-frame-rate masters. A timestamp check cannot establish smooth motion by itself. Inspect real decoded frames, listen through transitions, and test the delivered files in their intended player.
+Use [Render and delivery](references/delivery.md) for offline capture, exact reel joins, exporting and troubleshooting. Render in short batches that can resume, so a crash costs one batch. Run [check_film.py](scripts/check_film.py) for constant-frame-rate masters. A timestamp check cannot establish smooth motion by itself. Inspect real decoded frames, listen through transitions, and test the delivered files in their intended player.
 
-Keep the approved version and reproducible sources. Remove only expendable intermediates from the current job after verification, within the user's cleanup scope. Deliver clear links to the requested cuts and any review player. Report what changed, actual dimensions, duration, frame rate, tests and remaining limitations. Distinguish rendered 3D resolution from embedded raster assets.
+Keep the approved version and reproducible sources. Remove only expendable intermediates from the current job after verification, within the user's cleanup scope. Deliver clear links to the requested cuts and any review player. Report what changed, the judge's score and open gaps, actual dimensions, duration, frame rate, tests and remaining limitations. Distinguish rendered 3D resolution from embedded raster assets.

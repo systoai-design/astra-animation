@@ -28,6 +28,7 @@ It works in Claude Code, Codex, Antigravity and any agent that reads `SKILL.md` 
 - [Prompts to start with](#prompts-to-start-with)
 - [How the skill thinks](#how-the-skill-thinks)
 - [The motion helpers](#the-motion-helpers-scriptsmotionmjs)
+- [The motion check](#the-motion-check-scriptsmotion_checkpy)
 - [The film checker](#the-film-checker-scriptscheck_filmpy)
 - [The four-second lesson](#the-four-second-lesson)
 - [Flight lab demo](#flight-lab-demo)
@@ -93,6 +94,7 @@ Older Antigravity versions read `~/.gemini/antigravity/skills/` instead.
 **What the scripts need:**
 
 - `motion.mjs` and the lesson: Node 18 or newer (the lesson installs three.js 0.180.0).
+- `motion_check.py`: Python 3 only. `export_motion.py` runs inside Blender.
 - `check_film.py`: Python 3 with FFmpeg and FFprobe (NumPy only for `--motion-reference`).
 - `mix_film.py` and `speak_film.py`: Python 3 with NumPy, SciPy, SoundFile and pyloudnorm; narration also needs kokoro-onnx and the Kokoro v1.0 model files.
 - `render_lesson.py`: Python with Playwright, Chrome and FFmpeg.
@@ -132,10 +134,13 @@ and make the camera carry through the landing instead of stopping.
 ```
 SKILL.md                     what to do first, the three jobs, the five directing rules
 references/teach-motion.md   the motion lesson: blocking, timing from impact, posing, the V21 choices, review
+references/gates.md          shot sheet, still test, motion check, judge's prompt and pass bar
 references/direction.md      choreography, building the move, sampling music, the soundtrack
 references/audio.md          how the V21 song, voice, effects and mix were made, and how to make your own
 references/delivery.md       reproducible masters, reel joins, FFmpeg concat, verification, diagnosing skips
 scripts/motion.mjs           beatFrame, samplePath, flight: deterministic motion on a film clock
+scripts/motion_check.py      measures camera, grip and journey before you render
+scripts/export_motion.py     samples a .blend for motion_check.py, without rendering
 scripts/check_film.py        read-only checks for constant-frame-rate masters
 scripts/speak_film.py        directed narration from a cue sheet (Kokoro)
 scripts/mix_film.py          mixes aligned stems into song, song-film and narrated-film masters
@@ -145,6 +150,7 @@ examples/flight-lab.html     the motion helpers running live in three.js
 docs/teach-your-model.md     the brief to paste into another model
 agents/openai.yaml           display name and starter prompt for Codex
 tests/motion.test.mjs        every number the docs promise, tested
+tests/test_motion_check.py   plants each motion fault and checks it is caught
 ```
 
 The agent reads `SKILL.md` first and opens a reference only when the job needs it, so the skill costs very little context until it is used.
@@ -200,6 +206,17 @@ const badge = flight(u, [-1, 0, 0], [1, 0, -1], { height: 0.7, side: -0.12, boun
 ```
 
 With `bounce` above zero, **contact is at 80 percent** of the flight and the last fifth is a small vertical rebound that settles at 100 percent. In the example above that means launch on frame 348, contact on 372 (exactly on the beat), settled on 378. With no bounce, contact is at 100 percent. Both the contact and the settle have zero speed, so the landing reads.
+
+## The motion check (`scripts/motion_check.py`)
+
+A film can pass every file check and still feel wrong. This one reads sampled positions from any engine, so it runs on grey boxes before you light or render anything. It flags velocity jumps in the camera or hero, a carried object sliding in the hand, a world that barely passes during a journey, a single kind of camera move, and a missing result or brand ending.
+
+```sh
+blender -b scene.blend --python-exit-code 1 -P scripts/export_motion.py -- --out motion.json --hero Head --item Parcel --grips Hand.L Hand.R --world Lamp Shelf --carry 62 240 --journey 90 210 --result 300 359 --brand 360 450
+python -B scripts/motion_check.py motion.json
+```
+
+The JSON format for other engines is in the script's header. Exit 2 means there are flags to look at, and `not_checked` lists what was not measured. It cannot see light, faces or taste, so [the gates](references/gates.md) finish with an independent judge. The world-speed limit was set from two films. Treat it as a prompt to look.
 
 ## The film checker (`scripts/check_film.py`)
 

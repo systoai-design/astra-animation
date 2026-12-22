@@ -345,10 +345,12 @@ function animate(f){
   approval.scale.setScalar(Math.max(.001,ease(f,170,184)+.084*pulse(f,178,185,193)))
   approval.rotation.z=-.31*(1-ease(f,170,190))+.033*sin(f*.12)
   camera.position.set(...samplePath(eyeRail,f))
-  camera.lookAt(...samplePath(focusRail,f))
+  const aim=samplePath(focusRail,f)
+  camera.lookAt(...aim)
   camera.rotateZ(.047*air*sin(phase*PI*2))
   renderer.render(scene,camera)
-  return {frame:f,position:p,eye:camera.position.toArray()}
+  return {frame:f,position:p,eye:camera.position.toArray(),target:aim,
+    up:new T.Vector3(0,1,0).applyQuaternion(camera.quaternion).toArray(),fov:camera.fov}
 }
 
 const slider=document.querySelector('#seek'), play=document.querySelector('#play')

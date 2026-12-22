@@ -17,7 +17,11 @@ ffmpeg -n -f concat -safe 0 -i roll.txt -i approved.mp4 -map 0:v:0 -map 1:a:0 -m
 
 Use trusted local manifests only. For newly created web delivery, H.264 with 4:2:0 chroma, SDR Rec.709, stereo 48 kHz AAC and fast start is a useful baseline. Respect the requested format and native color workflow.
 
+Render long sequences in batches of about a dozen frames for path tracing, each in its own process, and resume from the first missing frame. The first blind-test film died of memory exhaustion partway through one long process and finished in batches. Use a fresh frame folder after any scene change, because a resumed batch cannot tell an old frame from a new one.
+
 ## Verify a delivery
+
+This section checks the file. [Gates](gates.md) checks the film: run its motion check before rendering and its judge before delivery.
 
 [check_film.py](../scripts/check_film.py) reads files without changing them. Use Python 3, FFmpeg and FFprobe on PATH or set `FFMPEG` and `FFPROBE` to executables. The motion option also requires NumPy. Run from the skill folder with paths to the films, for example
 
